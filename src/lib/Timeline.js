@@ -189,13 +189,13 @@ class Timeline {
           },
         ],
       },
-      // 9. Still on hobbies — pull back from garage-wide to the full general scene
+      // 9. "I cherish nature" — only while zooming out of the garage to general
       {
         time: this.calculateRange(200),
         actions: [
           {
             method: "animate.write",
-            args: [viewsAndTexts.garageHobbies.text[0]],
+            args: [viewsAndTexts.woods.text[0]],
           },
           {
             method: "camera.zoom",
@@ -217,7 +217,7 @@ class Timeline {
           },
         ],
       },
-      // 10. OUTDOOR HOBBIES — hold general / finale
+      // 10. General view in place — nature ends, hiking begins
       {
         time: this.calculateRange(200),
         actions: [
@@ -228,30 +228,6 @@ class Timeline {
           {
             method: "animate.trees",
             args: [1, 1],
-          },
-          {
-            method: "animate.write",
-            args: [viewsAndTexts.woods.text[0]],
-          },
-          {
-            method: "animate.doubleCheck",
-            args: [
-              {
-                door: true,
-                walk: false,
-                drive: true,
-                trees: true,
-              },
-            ],
-          },
-        ],
-      },
-      {
-        time: this.calculateRange(200),
-        actions: [
-          {
-            method: "camera.show",
-            args: [viewsAndTexts.finale.view],
           },
           {
             method: "animate.write",
