@@ -148,6 +148,10 @@ nav ul li a:hover {
   z-index: 4;
 }
 
+.subtitle:empty {
+  display: none;
+}
+
 .subtitle.subtitle--centered {
   inset: 0;
   top: 0;

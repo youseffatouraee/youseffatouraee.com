@@ -12,6 +12,10 @@ class Timeline {
         actions: [
           { method: "camera.show", args: [viewsAndTexts.general.view] },
           {
+            method: "animate.write",
+            args: [""],
+          },
+          {
             method: "animate.doubleCheck",
             args: [
               {
@@ -32,6 +36,10 @@ class Timeline {
           {
             method: "animate.dayAndNight",
             args: [],
+          },
+          {
+            method: "animate.write",
+            args: [""],
           },
           {
             method: "animate.doubleCheck",
