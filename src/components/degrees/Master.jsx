@@ -4,10 +4,10 @@ export default function Master() {
     return (
         (
             <svg
-                x="5500"
-                y="-1780"
-                width="1200"
-                height="1550"
+                x="5398"
+                y="-1800.7"
+                width="1404"
+                height="1813.5"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 720 480"
             >
@@ -198,7 +198,7 @@ export default function Master() {
                 </g>
 
                 {/* Title */}
-                <text x="240" y="100" fontFamily="Arial" fontSize="28" fill="#333333" fontWeight="bold">
+                <text x="240" y="100" fontFamily="Arial" fontSize="33.6" fill="#333333" fontWeight="bold">
                     University of Calgary
                 </text>
                 <text x="240" y="140" fontFamily="Arial" fontSize="24" fill="#666666">
