@@ -158,20 +158,7 @@ class Timeline {
           },
           {
             method: "animate.doubleCheck",
-            args: [{ door: true, walk: false }],
-          },
-        ],
-      },
-      {
-        time: this.calculateRange(80),
-        actions: [
-          {
-            method: "animate.write",
-            args: [viewsAndTexts.garageHobbies.text[1]],
-          },
-          {
-            method: "animate.doubleCheck",
-            args: [{ day: true }],
+            args: [{ door: true, walk: false, day: true }],
           },
         ],
       },
