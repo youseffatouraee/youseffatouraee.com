@@ -1,56 +1,64 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Build the Vite app and deploy dist/ to GitHub Pages.
+# Push source to `main` or `publish` — the pipeline builds and ships automatically.
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
-    branches: ['main']
-
-  # Allows you to run this workflow manually from the Actions tab
+    branches: ['main', 'publish']
   workflow_dispatch:
 
-# Sets the GITHUB_TOKEN permissions to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow one concurrent deployment
 concurrency:
   group: 'pages'
   cancel-in-progress: true
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: lts/*
           cache: 'npm'
-      - name: Clean install
-        run: |
-          rm -rf node_modules
-          rm -f package-lock.json
-          npm install
+
       - name: Install dependencies
         run: npm ci
+
       - name: Build
         run: npm run build
+
+      - name: Verify production artifact
+        run: |
+          test -f dist/index.html
+          test -f dist/CNAME
+          # Ensure we shipped a built bundle, not the Vite source entry
+          ! grep -q 'src/index.jsx' dist/index.html
+          grep -q 'assets/' dist/index.html
+          echo "CNAME=$(cat dist/CNAME)"
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload dist folder
           path: './dist'
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
