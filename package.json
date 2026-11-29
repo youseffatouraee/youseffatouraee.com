@@ -1,6 +1,6 @@
 {
   "name": "yousef-fatouraee-homepage",
-  "version": "1.8.4",
+  "version": "1.8.9",
   "private": true,
   "dependencies": {
     "react": "^19.3.1",
