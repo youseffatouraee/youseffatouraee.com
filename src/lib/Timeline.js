@@ -136,11 +136,15 @@ class Timeline {
         ],
       },
       {
-        time: this.calculateRange(80),
+        time: this.calculateRange(200),
         actions: [
           {
             method: "animate.write",
             args: [viewsAndTexts.certificate.text[0]],
+          },
+          {
+            method: "camera.zoom",
+            args: [viewsAndTexts.library.view, viewsAndTexts.door.view],
           },
         ],
       },
@@ -154,7 +158,7 @@ class Timeline {
           },
           {
             method: "camera.zoom",
-            args: [viewsAndTexts.library.view, viewsAndTexts.door.view],
+            args: [viewsAndTexts.door.view, viewsAndTexts.woods.view],
           },
           {
             method: "animate.doubleCheck",
@@ -168,7 +172,7 @@ class Timeline {
         actions: [
           {
             method: "camera.zoom",
-            args: [viewsAndTexts.door.view, viewsAndTexts.woods.view],
+            args: [viewsAndTexts.woods.view, viewsAndTexts.general.view],
           },
           {
             method: "animate.trees",
@@ -188,8 +192,8 @@ class Timeline {
         time: this.calculateRange(200),
         actions: [
           {
-            method: "camera.zoom",
-            args: [viewsAndTexts.woods.view, viewsAndTexts.general.view],
+            method: "camera.show",
+            args: [viewsAndTexts.general.view],
           },
           {
             method: "animate.flag",
@@ -204,6 +208,10 @@ class Timeline {
       {
         time: this.calculateRange(40),
         actions: [
+          {
+            method: "camera.show",
+            args: [viewsAndTexts.general.view],
+          },
           {
             method: "animate.write",
             args: [viewsAndTexts.mountain.text[1]],
