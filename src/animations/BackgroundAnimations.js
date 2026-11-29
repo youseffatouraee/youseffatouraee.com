@@ -18,16 +18,15 @@ export function day(skyId, cloudsId, sunId, step, maxStep) {
 }
 
 function setSceneBrightness(amount) {
-  // SVG feComponentTransfer — works on Chrome iOS / WebKit where CSS filter on <g> fails
-  const slope = Math.max(0, Math.min(1, amount));
-  ["brightness-r", "brightness-g", "brightness-b"].forEach((id) => {
-    const channel = document.getElementById(id);
-    if (channel) channel.setAttribute("slope", String(slope));
-  });
+  // amount 0 = night, 1 = full day
+  const shade = document.getElementById("night-shade");
+  if (!shade) return;
+  const opacity = Math.max(0, Math.min(1, 0.9 * (1 - amount)));
+  shade.setAttribute("opacity", String(opacity));
 }
 
 export function night(_elements, step, maxStep) {
-  // Darkness fades as day begins (0 = black, 1 = full light)
+  // Darkness fades as day begins
   setSceneBrightness(step / maxStep);
 }
 
