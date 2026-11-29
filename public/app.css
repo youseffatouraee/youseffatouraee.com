@@ -250,6 +250,16 @@ nav ul li a:hover {
   opacity: 0;
 }
 
+
+#trees,
+#mountains,
+#flag,
+#house,
+#car,
+#garage-door {
+  filter: brightness(0.1);
+}
+
 @media screen and (max-width: 768px) {
   .container {
     font-size: 1rem;

@@ -1,4 +1,4 @@
-const CACHE_NAME = "offline-cache-v1.8.7";
+const CACHE_NAME = "offline-cache-v1.8.8";
 const urlsToCache = ["index.html"];
 
 self.addEventListener("install", function (event) {
