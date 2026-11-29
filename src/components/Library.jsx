@@ -7,8 +7,8 @@ function Library() {
     <svg
       xmlns="http://www.w3.org/2000/svg"
       xmlnsXlink="http://www.w3.org/1999/xlink"
-      x="0"
-      y="0"
+      x="50"
+      y="4"
       baseProfile="basic"
       version="1.1"
       viewBox="-5000 -1800 9000 9000"
