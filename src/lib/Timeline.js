@@ -144,16 +144,6 @@ class Timeline {
           },
         ],
       },
-      // 8. SKILLS ANIMATIONS
-      {
-        time: this.calculateRange(200),
-        actions: [
-          {
-            method: "animate.write",
-            args: [viewsAndTexts.skills.text[0]],
-          },
-        ],
-      },
       // 9. GARAGE HOBBIES ANIMATIONS
       {
         time: this.calculateRange(200),
