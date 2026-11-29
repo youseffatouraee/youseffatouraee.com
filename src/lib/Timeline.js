@@ -214,7 +214,7 @@ class Timeline {
           },
           {
             method: "animate.write",
-            args: [viewsAndTexts.mountain.text[1]],
+            args: [viewsAndTexts.mountain.text[1], true],
           },
           {
             method: "animate.doubleCheck",
@@ -244,12 +244,38 @@ class Timeline {
             args: [],
           },
           {
+            method: "animate.write",
+            args: [viewsAndTexts.mountain.text[1], true],
+          },
+          {
+            method: "animate.doubleCheck",
+            args: [
+              {
+                door: true,
+                walk: false,
+                drive: true,
+                instruction: false,
+                poker: false,
+              },
+            ],
+          },
+        ],
+      },
+      // 12. GARAGE DOOR CLOSES AFTER SUNSET
+      {
+        time: this.calculateRange(150),
+        actions: [
+          {
+            method: "camera.show",
+            args: [viewsAndTexts.general.view],
+          },
+          {
             method: "animate.closeDoor",
             args: [],
           },
           {
             method: "animate.write",
-            args: [""],
+            args: [viewsAndTexts.mountain.text[1], true],
           },
           {
             method: "animate.doubleCheck",
@@ -257,6 +283,7 @@ class Timeline {
               {
                 walk: false,
                 drive: true,
+                day: false,
                 instruction: false,
                 poker: false,
               },

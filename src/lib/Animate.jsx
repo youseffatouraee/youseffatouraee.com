@@ -72,8 +72,8 @@ export default class Animate {
   flag(step, maxStep) {
     FlagAnimations("#flag", step, maxStep);
   }
-  write(step, maxStep, text) {
-    SubtitleAnimations(".subtitle", text);
+  write(step, maxStep, text, centered = false) {
+    SubtitleAnimations(".subtitle", text, { centered });
   }
   // Double check the animations situation in case the user scrolls fast
   doubleCheck(step, maxStep, { door, walk, drive, instruction, day, poker }) {
