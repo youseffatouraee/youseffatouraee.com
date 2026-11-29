@@ -13,7 +13,7 @@ const ViewsAndTexts = (isMobile, width, height, texts) => {
       view: isMobile ? "1319 915 80 65" : "1300 920 60 35",
     },
     library: {
-      view: isMobile ? "1270 854 300 220" : "1295 864 200 120",
+      view: isMobile ? "1320 840 160 240" : "1295 864 200 120",
     },
     garageHobbies: {
       view: isMobile ? "1083 850 515 290" : "1062 850 200 180",
