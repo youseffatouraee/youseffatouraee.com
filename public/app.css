@@ -75,11 +75,14 @@ nav ul {
   /* Remove bullet points */
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
 }
 
 nav ul li {
-  display: inline-block;
-  /* Display menu items inline */
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 nav ul li a {
@@ -91,6 +94,14 @@ nav ul li a {
   /* Text color */
   text-decoration: none;
   /* Remove underline from links */
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  nav ul li a {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
 }
 
 nav ul li a:hover {
