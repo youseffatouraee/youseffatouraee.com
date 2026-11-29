@@ -1,4 +1,10 @@
 const ViewsAndTexts = (isMobile, width, height, texts) => {
+  // Mobile cameras are portrait and bottom-anchored to the scene floor
+  // so the viewport looks up into the art instead of into empty black below.
+  const mobileFloor = 1065;
+  const mobileView = (x, viewWidth, viewHeight, bottom = mobileFloor) =>
+    `${x} ${bottom - viewHeight} ${viewWidth} ${viewHeight}`;
+
   let viewsAndTexts = {
     laptop: {
       view: isMobile ? "1395 930 72 72" : "1390 910 72 72",
@@ -13,25 +19,25 @@ const ViewsAndTexts = (isMobile, width, height, texts) => {
       view: isMobile ? "1319 915 80 65" : "1300 920 60 35",
     },
     library: {
-      view: isMobile ? "1320 840 160 240" : "1295 864 200 120",
+      view: isMobile ? mobileView(1310, 175, 260) : "1295 864 200 120",
     },
     garageHobbies: {
-      view: isMobile ? "1083 850 515 290" : "1062 850 200 180",
+      view: isMobile ? mobileView(1085, 300, 280) : "1062 850 200 180",
     },
     door: {
-      view: isMobile ? "1070 500 430 600" : "1062 800 400 280",
+      view: isMobile ? mobileView(1085, 390, 620) : "1062 800 400 280",
     },
     general: {
-      view: isMobile ? "0 400 530 700" : "0 0 1920 1080",
+      view: isMobile ? mobileView(0, 500, 700) : "0 0 1920 1080",
     },
     walking: {
-      view: isMobile ? "900 380 530 700" : "300 0 1620 1080",
+      view: isMobile ? mobileView(900, 500, 700) : "300 0 1620 1080",
     },
     woods: {
-      view: isMobile ? "300 200 827 1092" : "100 200 1200 840",
+      view: isMobile ? mobileView(220, 560, 700) : "100 200 1200 840",
     },
     mountain: {
-      view: isMobile ? "970 0 530 700" : "970 100 600 420",
+      view: isMobile ? mobileView(900, 520, 700) : "970 100 600 420",
     },
   };
   // add texts to viewsAndTexts
