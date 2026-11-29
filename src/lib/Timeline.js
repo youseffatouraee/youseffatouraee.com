@@ -244,6 +244,10 @@ class Timeline {
             args: [],
           },
           {
+            method: "animate.closeDoor",
+            args: [],
+          },
+          {
             method: "animate.write",
             args: [""],
           },
@@ -251,7 +255,6 @@ class Timeline {
             method: "animate.doubleCheck",
             args: [
               {
-                door: true,
                 walk: false,
                 drive: true,
                 instruction: false,

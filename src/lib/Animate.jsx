@@ -27,6 +27,9 @@ export default class Animate {
   door(step, maxStep) {
     DoorAnimations("#garage-door", step, maxStep);
   }
+  closeDoor(step, maxStep) {
+    this.door(maxStep - step, maxStep);
+  }
   dayAndNight(step, maxStep) {
     night(
       ["#trees", "#mountains", "#flag", "#house", "#garage-door", "#car"],
