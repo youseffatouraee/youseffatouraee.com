@@ -8,7 +8,9 @@ function App() {
   // get window properties
   const { height, width } = useWindowDimensions();
   const mobile = width < height;
-  const size = mobile ? { height: height } : { width: width };
+  const size = mobile
+    ? { width: "100vw", height: "100vh" }
+    : { width: width };
   const pageRef = useRef();
   useRender(pageRef, mobile, width, height, texts);
   return (
@@ -18,6 +20,7 @@ function App() {
         <svg
           className="page"
           xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid meet"
           style={size}
           ref={pageRef}
         >

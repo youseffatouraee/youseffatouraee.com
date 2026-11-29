@@ -3,6 +3,7 @@ class Timeline {
     this.viewsAndTexts = viewsAndTexts;
     this.camera = camera;
     this.animate = animate;
+    this.isMobile = animate.isMobile;
     this.initialTime = 0;
     this.timeRanges = [
       // 1. SCROLL INSTRUCTIONS
@@ -44,10 +45,14 @@ class Timeline {
           },
         ]
       },
-      // 3. CAR ANIMATION
+      // 3. CAR ANIMATION — camera follows the car (mobile only; desktop driveEnd === general)
       {
         time: this.calculateRange(100),
         actions: [
+          {
+            method: "camera.move",
+            args: [viewsAndTexts.general.view, viewsAndTexts.driveEnd.view],
+          },
           {
             method: "animate.drive",
             args: [],
@@ -58,13 +63,13 @@ class Timeline {
           },
         ],
       },
-      // 4. WALKING ANIMATIONS
+      // 4. WALKING ANIMATIONS — keep following horizontally toward the house
       {
         time: this.calculateRange(200),
         actions: [
           {
             method: "camera.move",
-            args: [viewsAndTexts.general.view, viewsAndTexts.walking.view],
+            args: [viewsAndTexts.driveEnd.view, viewsAndTexts.walking.view],
           },
           {
             method: "animate.walk",
@@ -76,7 +81,7 @@ class Timeline {
           },
         ],
       },
-      // 5. GARAGE DOOR ANIMATIONS
+      // 5. GARAGE DOOR ANIMATIONS — settle on the garage doors
       {
         time: this.calculateRange(200),
         actions: [
@@ -109,7 +114,8 @@ class Timeline {
         ],
       },
       {
-        time: this.calculateRange(100),
+        // Camera still on face — shorter hold on mobile
+        time: this.calculateRange(this.isMobile ? 60 : 100),
         actions: [
           {
             method: "animate.write",
@@ -119,33 +125,50 @@ class Timeline {
             method: "animate.face",
             args: [],
           },
+          {
+            method: "camera.show",
+            args: [viewsAndTexts.laptop.view],
+          },
         ],
       },
       // 7. DEGREE ANIMATIONS
       {
-        time: this.calculateRange(200),
+        // Mobile: face-hold part 1 → "Software Engineer..." (camera still)
+        time: this.calculateRange(this.isMobile ? 100 : 200),
         actions: [
           {
             method: "animate.write",
             args: [viewsAndTexts.laptop.text[1]],
           },
-          {
-            method: "camera.move",
-            args: [viewsAndTexts.laptop.view, viewsAndTexts.library.view],
-          },
+          this.isMobile
+            ? {
+                method: "camera.show",
+                args: [viewsAndTexts.laptop.view],
+              }
+            : {
+                method: "camera.move",
+                args: [viewsAndTexts.laptop.view, viewsAndTexts.library.view],
+              },
         ],
       },
       {
-        time: this.calculateRange(200),
+        // Mobile: face-hold part 2 → "I build..." (camera still)
+        // Desktop: pull back toward finale while this line shows
+        time: this.calculateRange(this.isMobile ? 100 : 200),
         actions: [
           {
             method: "animate.write",
             args: [viewsAndTexts.certificate.text[0]],
           },
-          {
-            method: "camera.zoom",
-            args: [viewsAndTexts.library.view, viewsAndTexts.door.view],
-          },
+          this.isMobile
+            ? {
+                method: "camera.show",
+                args: [viewsAndTexts.laptop.view],
+              }
+            : {
+                method: "camera.zoom",
+                args: [viewsAndTexts.library.view, viewsAndTexts.finale.view],
+              },
         ],
       },
       // 9. GARAGE HOBBIES ANIMATIONS
@@ -156,10 +179,16 @@ class Timeline {
             method: "animate.write",
             args: [viewsAndTexts.garageHobbies.text[0]],
           },
-          {
-            method: "camera.zoom",
-            args: [viewsAndTexts.door.view, viewsAndTexts.woods.view],
-          },
+          this.isMobile
+            ? {
+                // Mobile: first half of zoom-out during "flipping cars..."
+                method: "camera.zoom",
+                args: [viewsAndTexts.laptop.view, viewsAndTexts.finaleMid.view],
+              }
+            : {
+                method: "camera.show",
+                args: [viewsAndTexts.finale.view],
+              },
           {
             method: "animate.doubleCheck",
             args: [{ door: true, walk: false, day: true }],
@@ -170,10 +199,16 @@ class Timeline {
       {
         time: this.calculateRange(200),
         actions: [
-          {
-            method: "camera.zoom",
-            args: [viewsAndTexts.woods.view, viewsAndTexts.general.view],
-          },
+          this.isMobile
+            ? {
+                // Mobile: second half of zoom-out during "I cherish nature"
+                method: "camera.zoom",
+                args: [viewsAndTexts.finaleMid.view, viewsAndTexts.finale.view],
+              }
+            : {
+                method: "camera.show",
+                args: [viewsAndTexts.finale.view],
+              },
           {
             method: "animate.trees",
             args: [],
@@ -189,11 +224,11 @@ class Timeline {
         ],
       },
       {
-        time: this.calculateRange(80),
+        time: this.calculateRange(this.isMobile ? 50 : 80),
         actions: [
           {
             method: "camera.show",
-            args: [viewsAndTexts.general.view],
+            args: [viewsAndTexts.finale.view],
           },
           {
             method: "animate.flag",
@@ -224,7 +259,7 @@ class Timeline {
         actions: [
           {
             method: "camera.show",
-            args: [viewsAndTexts.general.view],
+            args: [viewsAndTexts.finale.view],
           },
           {
             method: "animate.sunsetAndDusk",
@@ -254,7 +289,7 @@ class Timeline {
         actions: [
           {
             method: "camera.show",
-            args: [viewsAndTexts.general.view],
+            args: [viewsAndTexts.finale.view],
           },
           {
             method: "animate.closeDoor",
@@ -284,7 +319,7 @@ class Timeline {
         actions: [
           {
             method: "camera.show",
-            args: [viewsAndTexts.general.view],
+            args: [viewsAndTexts.finale.view],
           },
           {
             method: "animate.write",
