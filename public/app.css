@@ -424,22 +424,103 @@ nav ul li a:hover {
   cursor: default;
 }
 
-.lightbox-close {
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
   position: absolute;
-  top: 1rem;
-  right: 1.25rem;
-  background: transparent;
   border: none;
   color: #fff;
-  font-size: 2.5rem;
   line-height: 1;
   cursor: pointer;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lightbox-close {
+  top: 1rem;
+  right: 1.25rem;
+  font-size: 2.5rem;
   padding: 0.25rem 0.5rem;
-  opacity: 0.8;
+  background: transparent;
+  opacity: 0.85;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  opacity: 1;
+}
+
+.lightbox-prev span,
+.lightbox-next span {
+  display: block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+}
+
+.lightbox-prev span {
+  transform: translateX(1px) rotate(-135deg);
+}
+
+.lightbox-next span {
+  transform: translateX(-1px) rotate(45deg);
+}
+
+.lightbox-prev {
+  left: 0.75rem;
+}
+
+.lightbox-next {
+  right: 0.75rem;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.75);
 }
 
 .lightbox-close:hover {
-  opacity: 1;
+  background: transparent;
+}
+
+.lightbox-prev[hidden],
+.lightbox-next[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .lightbox {
+    padding: 1rem;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 2rem;
+  }
+
+  .lightbox-prev {
+    left: 0.35rem;
+  }
+
+  .lightbox-next {
+    right: 0.35rem;
+  }
 }
 
 .middle a {
