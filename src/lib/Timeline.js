@@ -130,21 +130,8 @@ class Timeline {
             args: [viewsAndTexts.laptop.text[1]],
           },
           {
-            method: "camera.zoom",
-            args: [viewsAndTexts.laptop.view, viewsAndTexts.bachelor.view],
-          },
-        ],
-      },
-      {
-        time: this.calculateRange(200),
-        actions: [
-          {
-            method: "animate.write",
-            args: [viewsAndTexts.bachelor.text[0]],
-          },
-          {
             method: "camera.move",
-            args: [viewsAndTexts.bachelor.view, viewsAndTexts.certificate.view],
+            args: [viewsAndTexts.laptop.view, viewsAndTexts.library.view],
           },
         ],
       },
@@ -155,10 +142,6 @@ class Timeline {
             method: "animate.write",
             args: [viewsAndTexts.certificate.text[0]],
           },
-          {
-            method: "camera.zoom",
-            args: [viewsAndTexts.certificate.view, viewsAndTexts.door.view],
-          },
         ],
       },
       // 8. SKILLS ANIMATIONS
@@ -168,19 +151,6 @@ class Timeline {
           {
             method: "animate.write",
             args: [viewsAndTexts.skills.text[0]],
-          },
-          {
-            method: "camera.zoom",
-            args: [viewsAndTexts.door.view, viewsAndTexts.skills.view],
-          },
-        ],
-      },
-      {
-        time: this.calculateRange(50),
-        actions: [
-          {
-            method: "animate.write",
-            args: [viewsAndTexts.skills.text[1]],
           },
         ],
       },
@@ -194,7 +164,7 @@ class Timeline {
           },
           {
             method: "camera.zoom",
-            args: [viewsAndTexts.skills.view, viewsAndTexts.door.view],
+            args: [viewsAndTexts.library.view, viewsAndTexts.door.view],
           },
         ],
       },
@@ -212,15 +182,6 @@ class Timeline {
           {
             method: "animate.doubleCheck",
             args: [{ door: true, walk: false }],
-          },
-        ],
-      },
-      {
-        time: this.calculateRange(50),
-        actions: [
-          {
-            method: "animate.write",
-            args: [viewsAndTexts.garageHobbies.text[2]],
           },
         ],
       },
