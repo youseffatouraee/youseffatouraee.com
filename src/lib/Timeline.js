@@ -153,7 +153,7 @@ class Timeline {
       },
       {
         // Mobile: face-hold part 2 → "I build..." (camera still)
-        // Desktop: pull back toward finale while this line shows
+        // Desktop: pull back toward finale while this line shows (trees move with zoom)
         time: this.calculateRange(this.isMobile ? 100 : 200),
         actions: [
           {
@@ -169,6 +169,14 @@ class Timeline {
                 method: "camera.zoom",
                 args: [viewsAndTexts.library.view, viewsAndTexts.finale.view],
               },
+          ...(this.isMobile
+            ? []
+            : [
+                {
+                  method: "animate.trees",
+                  args: [],
+                },
+              ]),
         ],
       },
       // 9. GARAGE HOBBIES ANIMATIONS
@@ -189,9 +197,25 @@ class Timeline {
                 method: "camera.show",
                 args: [viewsAndTexts.finale.view],
               },
+          ...(this.isMobile
+            ? [
+                {
+                  // Trees track the full zoom: 0→50% in this half
+                  method: "animate.trees",
+                  args: [0, 0.5],
+                },
+              ]
+            : []),
           {
             method: "animate.doubleCheck",
-            args: [{ door: true, walk: false, day: true }],
+            args: [
+              {
+                door: true,
+                walk: false,
+                day: true,
+                ...(this.isMobile ? {} : { trees: true }),
+              },
+            ],
           },
         ],
       },
@@ -209,17 +233,29 @@ class Timeline {
                 method: "camera.show",
                 args: [viewsAndTexts.finale.view],
               },
-          {
-            method: "animate.trees",
-            args: [],
-          },
+          ...(this.isMobile
+            ? [
+                {
+                  // Trees track the full zoom: 50%→100% in this half
+                  method: "animate.trees",
+                  args: [0.5, 1],
+                },
+              ]
+            : []),
           {
             method: "animate.write",
             args: [viewsAndTexts.woods.text[0]],
           },
           {
             method: "animate.doubleCheck",
-            args: [{ door: true, walk: false, drive: true }],
+            args: [
+              {
+                door: true,
+                walk: false,
+                drive: true,
+                ...(this.isMobile ? {} : { trees: true }),
+              },
+            ],
           },
         ],
       },
@@ -246,6 +282,7 @@ class Timeline {
                 walk: false,
                 drive: true,
                 day: true,
+                trees: true,
                 instruction: false,
                 poker: false,
               },
@@ -276,6 +313,7 @@ class Timeline {
                 door: true,
                 walk: false,
                 drive: true,
+                trees: true,
                 instruction: false,
                 poker: false,
               },
@@ -306,6 +344,7 @@ class Timeline {
                 walk: false,
                 drive: true,
                 day: false,
+                trees: true,
                 instruction: false,
                 poker: false,
               },
@@ -333,6 +372,7 @@ class Timeline {
                 walk: false,
                 drive: true,
                 day: false,
+                trees: true,
                 instruction: false,
                 poker: false,
               },

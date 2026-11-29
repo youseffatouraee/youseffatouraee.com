@@ -66,8 +66,8 @@ export default class Animate {
   drive(step, maxStep) {
     CarAnimations("#car", "#rearWheel", "#frontWheel", step, maxStep);
   }
-  trees(step, maxStep) {
-    TreeAnimations("#treeOne", "#treeTwo", step, maxStep);
+  trees(step, maxStep, from = 0, to = 1) {
+    TreeAnimations("#treeOne", "#treeTwo", step, maxStep, from, to);
   }
   flag(step, maxStep) {
     FlagAnimations("#flag", step, maxStep);
@@ -76,7 +76,7 @@ export default class Animate {
     SubtitleAnimations(".subtitle", text, { centered });
   }
   // Double check the animations situation in case the user scrolls fast
-  doubleCheck(step, maxStep, { door, walk, drive, instruction, day, poker }) {
+  doubleCheck(step, maxStep, { door, walk, drive, instruction, day, poker, trees }) {
     if (door === true) {
       this.door(1, 1);
     } else if (door === false) {
@@ -106,6 +106,11 @@ export default class Animate {
       this.face(0, 1);
     } else if (day === false) {
       this.face(1, 1);
+    }
+    if (trees === true) {
+      this.trees(1, 1);
+    } else if (trees === false) {
+      this.trees(0, 1);
     }
   }
 }
