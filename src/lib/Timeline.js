@@ -109,7 +109,7 @@ class Timeline {
         ],
       },
       {
-        time: this.calculateRange(200),
+        time: this.calculateRange(100),
         actions: [
           {
             method: "animate.write",
@@ -136,7 +136,7 @@ class Timeline {
         ],
       },
       {
-        time: this.calculateRange(200),
+        time: this.calculateRange(80),
         actions: [
           {
             method: "animate.write",
@@ -163,7 +163,7 @@ class Timeline {
         ],
       },
       {
-        time: this.calculateRange(200),
+        time: this.calculateRange(80),
         actions: [
           {
             method: "animate.write",
@@ -207,7 +207,7 @@ class Timeline {
         ],
       },
       {
-        time: this.calculateRange(200),
+        time: this.calculateRange(100),
         actions: [
           {
             method: "animate.flag",
@@ -220,7 +220,7 @@ class Timeline {
         ],
       },
       {
-        time: this.calculateRange(50),
+        time: this.calculateRange(40),
         actions: [
           {
             method: "animate.write",
