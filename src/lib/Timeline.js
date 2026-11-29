@@ -248,6 +248,9 @@ class Timeline {
       console.error("Start time is not >=0 !");
     }
   }
+  getDuration() {
+    return this.initialTime;
+  }
   play(time) {
     let period;
     const matchedRange = this.timeRanges.find((range) => {

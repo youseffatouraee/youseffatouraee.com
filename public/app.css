@@ -36,7 +36,6 @@ body {
 .container {
   position: relative;
   width: 100vw;
-  height: 4320px;
   background-color: black;
   font-size: 2rem;
 }
