@@ -261,10 +261,15 @@
         var md = 768;
 
         function resizeThis() {
-            var imgH = document.querySelector('.middle img').offsetWidth;
             if (window.innerWidth >= sm) {
-                document.querySelectorAll('.left, .right, .section').forEach(function (el) {
-                    el.style.height = imgH + 'px';
+                document.querySelectorAll('.section').forEach(function (section) {
+                    var middleImg = section.querySelector('.middle img');
+                    if (!middleImg) return;
+                    var h = Math.max(middleImg.offsetHeight, middleImg.offsetWidth);
+                    section.style.height = h + 'px';
+                    section.querySelectorAll('.left, .right').forEach(function (el) {
+                        el.style.height = h + 'px';
+                    });
                 });
             } else {
                 document.querySelectorAll('.left, .right, .section').forEach(function (el) {
@@ -275,8 +280,13 @@
 
         resizeThis();
 
-        window.addEventListener('resize', function () {
-            resizeThis();
+        window.addEventListener('resize', resizeThis);
+        window.addEventListener('load', resizeThis);
+
+        document.querySelectorAll('.middle img').forEach(function (img) {
+            if (!img.complete) {
+                img.addEventListener('load', resizeThis);
+            }
         });
 
         window.addEventListener('scroll', function () {
