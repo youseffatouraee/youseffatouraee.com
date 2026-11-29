@@ -166,19 +166,6 @@ class Timeline {
             method: "camera.zoom",
             args: [viewsAndTexts.library.view, viewsAndTexts.door.view],
           },
-        ],
-      },
-      {
-        time: this.calculateRange(200),
-        actions: [
-          {
-            method: "animate.write",
-            args: [viewsAndTexts.garageHobbies.text[1]],
-          },
-          {
-            method: "camera.zoom",
-            args: [viewsAndTexts.door.view, viewsAndTexts.garageHobbies.view],
-          },
           {
             method: "animate.doubleCheck",
             args: [{ door: true, walk: false }],
@@ -190,11 +177,7 @@ class Timeline {
         actions: [
           {
             method: "animate.write",
-            args: [""],
-          },
-          {
-            method: "camera.zoom",
-            args: [viewsAndTexts.garageHobbies.view, viewsAndTexts.door.view],
+            args: [viewsAndTexts.garageHobbies.text[1]],
           },
           {
             method: "animate.doubleCheck",
