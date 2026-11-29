@@ -261,7 +261,7 @@ class Timeline {
           },
         ],
       },
-      // 11. SUNSET TO BLACKNESS
+      // 11. SUNSET + GARAGE DOOR CLOSES (together, while still visible)
       {
         time: this.calculateRange(200),
         actions: [
@@ -274,6 +274,10 @@ class Timeline {
             args: [],
           },
           {
+            method: "animate.closeDoor",
+            args: [],
+          },
+          {
             method: "animate.write",
             args: [viewsAndTexts.mountain.text[0]],
           },
@@ -281,7 +285,6 @@ class Timeline {
             method: "animate.doubleCheck",
             args: [
               {
-                door: true,
                 walk: false,
                 drive: true,
                 trees: true,
@@ -292,38 +295,7 @@ class Timeline {
           },
         ],
       },
-      // 12. GARAGE DOOR CLOSES AFTER SUNSET
-      {
-        time: this.calculateRange(150),
-        actions: [
-          {
-            method: "camera.show",
-            args: [viewsAndTexts.finale.view],
-          },
-          {
-            method: "animate.closeDoor",
-            args: [],
-          },
-          {
-            method: "animate.write",
-            args: [""],
-          },
-          {
-            method: "animate.doubleCheck",
-            args: [
-              {
-                walk: false,
-                drive: true,
-                day: false,
-                trees: true,
-                instruction: false,
-                poker: false,
-              },
-            ],
-          },
-        ],
-      },
-      // 13. THANK YOU AFTER DOOR CLOSES
+      // 12. THANK YOU AFTER DOOR CLOSES
       {
         time: this.calculateRange(100),
         actions: [

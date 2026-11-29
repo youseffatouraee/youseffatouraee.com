@@ -31,39 +31,11 @@ export default class Animate {
     this.door(maxStep - step, maxStep);
   }
   dayAndNight(step, maxStep) {
-    night(
-      [
-        "#trees",
-        "#mountains",
-        "#flag",
-        "#stand",
-        "#house",
-        "#garage",
-        "#garage-door",
-        "#car",
-        "#walking",
-      ],
-      step,
-      maxStep
-    );
+    night([], step, maxStep);
     day("#sky", "#clouds", "#sun", step, maxStep);
   }
   sunsetAndDusk(step, maxStep) {
-    dusk(
-      [
-        "#trees",
-        "#mountains",
-        "#flag",
-        "#stand",
-        "#house",
-        "#garage",
-        "#garage-door",
-        "#car",
-        "#walking",
-      ],
-      step,
-      maxStep
-    );
+    dusk([], step, maxStep);
     sunset("#sky", "#clouds", "#sun", step, maxStep);
   }
   walk(step, maxStep) {
