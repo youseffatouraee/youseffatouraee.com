@@ -58,12 +58,16 @@ class Timeline {
             args: [],
           },
           {
+            method: "animate.write",
+            args: [""],
+          },
+          {
             method: "animate.doubleCheck",
             args: [{ door: false, walk: false, instruction: false }],
           },
         ],
       },
-      // 4. WALKING ANIMATIONS — keep following horizontally toward the house
+      // 4. WALKING ANIMATIONS — "Hi! This is Yousef." only while walking
       {
         time: this.calculateRange(200),
         actions: [
@@ -76,12 +80,16 @@ class Timeline {
             args: [],
           },
           {
+            method: "animate.write",
+            args: [viewsAndTexts.laptop.text[0]],
+          },
+          {
             method: "animate.doubleCheck",
             args: [{ day: true }],
           },
         ],
       },
-      // 5. GARAGE DOOR ANIMATIONS — settle on the garage doors
+      // 5. GARAGE DOOR ANIMATIONS — keep "Hi..." while the door opens
       {
         time: this.calculateRange(200),
         actions: [
@@ -94,12 +102,16 @@ class Timeline {
             args: [],
           },
           {
+            method: "animate.write",
+            args: [viewsAndTexts.laptop.text[0]],
+          },
+          {
             method: "animate.doubleCheck",
             args: [{ walk: false, drive: true }],
           },
         ],
       },
-      // 6. INTRODUCTION ANIMATIONS
+      // 6. INTRODUCTION — door is fully open; show "Software Engineer..." into the face zoom
       {
         time: this.calculateRange(200),
         actions: [
@@ -108,18 +120,22 @@ class Timeline {
             args: [viewsAndTexts.door.view, viewsAndTexts.laptop.view],
           },
           {
+            method: "animate.write",
+            args: [viewsAndTexts.laptop.text[1]],
+          },
+          {
             method: "animate.doubleCheck",
             args: [{ instruction: false, poker: true, door: true }],
           },
         ],
       },
       {
-        // Camera still on face — shorter hold on mobile
+        // Face hold — still on "Software Engineer..." while the face animates
         time: this.calculateRange(this.isMobile ? 60 : 100),
         actions: [
           {
             method: "animate.write",
-            args: [viewsAndTexts.laptop.text[0]],
+            args: [viewsAndTexts.laptop.text[1]],
           },
           {
             method: "animate.face",
@@ -131,14 +147,13 @@ class Timeline {
           },
         ],
       },
-      // 7. DEGREE ANIMATIONS
+      // 7. DEGREE ANIMATIONS — "I build..."
       {
-        // Mobile: face-hold part 1 → "Software Engineer..." (camera still)
         time: this.calculateRange(this.isMobile ? 100 : 200),
         actions: [
           {
             method: "animate.write",
-            args: [viewsAndTexts.laptop.text[1]],
+            args: [viewsAndTexts.certificate.text[0]],
           },
           this.isMobile
             ? {
@@ -152,34 +167,29 @@ class Timeline {
         ],
       },
       {
-        // Mobile: face-hold part 2 → "I build..." (camera still)
-        // Desktop: pull back toward finale while this line shows (trees move with zoom)
+        // Hobbies: zoom out until the garage fills the frame width
         time: this.calculateRange(this.isMobile ? 100 : 200),
         actions: [
           {
             method: "animate.write",
-            args: [viewsAndTexts.certificate.text[0]],
+            args: [viewsAndTexts.garageHobbies.text[0]],
           },
-          this.isMobile
-            ? {
-                method: "camera.show",
-                args: [viewsAndTexts.laptop.view],
-              }
-            : {
-                method: "camera.zoom",
-                args: [viewsAndTexts.library.view, viewsAndTexts.finale.view],
-              },
-          ...(this.isMobile
-            ? []
-            : [
-                {
-                  method: "animate.trees",
-                  args: [],
-                },
-              ]),
+          {
+            method: "camera.zoom",
+            args: [
+              this.isMobile
+                ? viewsAndTexts.laptop.view
+                : viewsAndTexts.library.view,
+              viewsAndTexts.garageWide.view,
+            ],
+          },
+          {
+            method: "animate.trees",
+            args: [0, 0.5],
+          },
         ],
       },
-      // 9. GARAGE HOBBIES ANIMATIONS
+      // 9. Still on hobbies — pull back from garage-wide to the full general scene
       {
         time: this.calculateRange(200),
         actions: [
@@ -187,25 +197,14 @@ class Timeline {
             method: "animate.write",
             args: [viewsAndTexts.garageHobbies.text[0]],
           },
-          this.isMobile
-            ? {
-                // Mobile: first half of zoom-out during "flipping cars..."
-                method: "camera.zoom",
-                args: [viewsAndTexts.laptop.view, viewsAndTexts.finaleMid.view],
-              }
-            : {
-                method: "camera.show",
-                args: [viewsAndTexts.finale.view],
-              },
-          ...(this.isMobile
-            ? [
-                {
-                  // Trees track the full zoom: 0→50% in this half
-                  method: "animate.trees",
-                  args: [0, 0.5],
-                },
-              ]
-            : []),
+          {
+            method: "camera.zoom",
+            args: [viewsAndTexts.garageWide.view, viewsAndTexts.finale.view],
+          },
+          {
+            method: "animate.trees",
+            args: [0.5, 1],
+          },
           {
             method: "animate.doubleCheck",
             args: [
@@ -213,35 +212,23 @@ class Timeline {
                 door: true,
                 walk: false,
                 day: true,
-                ...(this.isMobile ? {} : { trees: true }),
               },
             ],
           },
         ],
       },
-      // 10. OUTDOOR HOBBIES ANIMATIONS
+      // 10. OUTDOOR HOBBIES — hold general / finale
       {
         time: this.calculateRange(200),
         actions: [
-          this.isMobile
-            ? {
-                // Mobile: second half of zoom-out during "I cherish nature"
-                method: "camera.zoom",
-                args: [viewsAndTexts.finaleMid.view, viewsAndTexts.finale.view],
-              }
-            : {
-                method: "camera.show",
-                args: [viewsAndTexts.finale.view],
-              },
-          ...(this.isMobile
-            ? [
-                {
-                  // Trees track the full zoom: 50%→100% in this half
-                  method: "animate.trees",
-                  args: [0.5, 1],
-                },
-              ]
-            : []),
+          {
+            method: "camera.show",
+            args: [viewsAndTexts.finale.view],
+          },
+          {
+            method: "animate.trees",
+            args: [1, 1],
+          },
           {
             method: "animate.write",
             args: [viewsAndTexts.woods.text[0]],
@@ -253,7 +240,31 @@ class Timeline {
                 door: true,
                 walk: false,
                 drive: true,
-                ...(this.isMobile ? {} : { trees: true }),
+                trees: true,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        time: this.calculateRange(200),
+        actions: [
+          {
+            method: "camera.show",
+            args: [viewsAndTexts.finale.view],
+          },
+          {
+            method: "animate.write",
+            args: [viewsAndTexts.mountain.text[0]],
+          },
+          {
+            method: "animate.doubleCheck",
+            args: [
+              {
+                door: true,
+                walk: false,
+                drive: true,
+                trees: true,
               },
             ],
           },

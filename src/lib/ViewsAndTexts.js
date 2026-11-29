@@ -40,7 +40,11 @@ const ViewsAndTexts = (isMobile, width, height, texts) => {
       // Mobile: 30% left of prior framing while zooming out on hobbies. Desktop unchanged.
       view: isMobile ? "496 0 980 1065" : "0 0 1920 1080",
     },
-    // Midpoint between laptop and finale — first half of mobile zoom-out
+    // Garage fills the frame width — stop here before pulling back to general/finale
+    garageWide: {
+      view: isMobile ? mobileView(1055, 400, 620) : "1062 780 400 280",
+    },
+    // Legacy midpoint (kept for safety; hobbies zoom now uses garageWide)
     finaleMid: {
       view: isMobile ? "931 465 526 569" : "0 0 1920 1080",
     },
