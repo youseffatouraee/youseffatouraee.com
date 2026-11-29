@@ -231,6 +231,36 @@ class Timeline {
           },
         ],
       },
+      // 11. SUNSET TO BLACKNESS
+      {
+        time: this.calculateRange(200),
+        actions: [
+          {
+            method: "camera.show",
+            args: [viewsAndTexts.general.view],
+          },
+          {
+            method: "animate.sunsetAndDusk",
+            args: [],
+          },
+          {
+            method: "animate.write",
+            args: [""],
+          },
+          {
+            method: "animate.doubleCheck",
+            args: [
+              {
+                door: true,
+                walk: false,
+                drive: true,
+                instruction: false,
+                poker: false,
+              },
+            ],
+          },
+        ],
+      },
     ];
   }
   calculateRange(amount = 0) {

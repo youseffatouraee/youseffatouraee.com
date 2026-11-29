@@ -1,3 +1,7 @@
 export default function write(wrapper, text) {
-  document.querySelector(wrapper).innerHTML = text;
+  const el = document.querySelector(wrapper);
+  if (!el) return;
+  const content = text ?? "";
+  el.innerHTML = content;
+  el.style.display = content.trim() ? "" : "none";
 }

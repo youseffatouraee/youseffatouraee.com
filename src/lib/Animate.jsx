@@ -7,7 +7,7 @@ import CarAnimations from "../animations/CarAnimations";
 import { poker, smile } from "../animations/FaceAnimations";
 import TreeAnimations from "../animations/TreeAnimations";
 import FlagAnimations from "../animations/FlagAnimations";
-import { day, night } from "../animations/BackgroundAnimations";
+import { day, night, sunset, dusk } from "../animations/BackgroundAnimations";
 import DoorAnimations from "../animations/DoorAnimations";
 import SubtitleAnimations from "../animations/SubtitleAnimations";
 export default class Animate {
@@ -34,6 +34,14 @@ export default class Animate {
       maxStep
     );
     day("#sky", "#clouds", "#sun", step, maxStep);
+  }
+  sunsetAndDusk(step, maxStep) {
+    dusk(
+      ["#trees", "#mountains", "#flag", "#house", "#garage-door", "#car"],
+      step,
+      maxStep
+    );
+    sunset("#sky", "#clouds", "#sun", step, maxStep);
   }
   walk(step, maxStep) {
     WalkingAnimations(

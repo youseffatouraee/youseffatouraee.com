@@ -5,7 +5,7 @@ export function day(skyId, cloudsId, sunId, step, maxStep) {
   const red = 135 * slideStep;
   const green = 206 * slideStep;
   const blue = 238 * slideStep;
-  // The sun sets
+  // The sun rises
   document.querySelector(
     sunId
   ).style.transform = `translateY(${sunPosition}px)`;
@@ -23,4 +23,12 @@ export function night(elements, step, maxStep) {
       step / maxStep
     })`;
   });
+}
+export function sunset(skyId, cloudsId, sunId, step, maxStep) {
+  // Reverse of day: sun lowers, sky returns to black
+  day(skyId, cloudsId, sunId, maxStep - step, maxStep);
+}
+export function dusk(elements, step, maxStep) {
+  // Reverse of night: scene darkens to blackness
+  night(elements, maxStep - step, maxStep);
 }
