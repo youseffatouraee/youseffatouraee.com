@@ -189,7 +189,7 @@ class Timeline {
         ],
       },
       {
-        time: this.calculateRange(200),
+        time: this.calculateRange(80),
         actions: [
           {
             method: "camera.show",
@@ -202,19 +202,6 @@ class Timeline {
           {
             method: "animate.write",
             args: [viewsAndTexts.mountain.text[0]],
-          },
-        ],
-      },
-      {
-        time: this.calculateRange(40),
-        actions: [
-          {
-            method: "camera.show",
-            args: [viewsAndTexts.general.view],
-          },
-          {
-            method: "animate.write",
-            args: [viewsAndTexts.mountain.text[1], true],
           },
           {
             method: "animate.doubleCheck",
@@ -245,7 +232,7 @@ class Timeline {
           },
           {
             method: "animate.write",
-            args: [viewsAndTexts.mountain.text[1], true],
+            args: [viewsAndTexts.mountain.text[0]],
           },
           {
             method: "animate.doubleCheck",
@@ -275,12 +262,39 @@ class Timeline {
           },
           {
             method: "animate.write",
+            args: [""],
+          },
+          {
+            method: "animate.doubleCheck",
+            args: [
+              {
+                walk: false,
+                drive: true,
+                day: false,
+                instruction: false,
+                poker: false,
+              },
+            ],
+          },
+        ],
+      },
+      // 13. THANK YOU AFTER DOOR CLOSES
+      {
+        time: this.calculateRange(100),
+        actions: [
+          {
+            method: "camera.show",
+            args: [viewsAndTexts.general.view],
+          },
+          {
+            method: "animate.write",
             args: [viewsAndTexts.mountain.text[1], true],
           },
           {
             method: "animate.doubleCheck",
             args: [
               {
+                door: false,
                 walk: false,
                 drive: true,
                 day: false,
