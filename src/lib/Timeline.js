@@ -225,9 +225,9 @@ class Timeline {
           },
         ],
       },
-      // 10. General view in place — nature ends, hiking begins
+      // 10. General view in place — hiking + flag rise (no static hold)
       {
-        time: this.calculateRange(200),
+        time: this.calculateRange(this.isMobile ? 50 : 80),
         actions: [
           {
             method: "camera.show",
@@ -236,30 +236,6 @@ class Timeline {
           {
             method: "animate.trees",
             args: [1, 1],
-          },
-          {
-            method: "animate.write",
-            args: [viewsAndTexts.mountain.text[0]],
-          },
-          {
-            method: "animate.doubleCheck",
-            args: [
-              {
-                door: true,
-                walk: false,
-                drive: true,
-                trees: true,
-              },
-            ],
-          },
-        ],
-      },
-      {
-        time: this.calculateRange(this.isMobile ? 50 : 80),
-        actions: [
-          {
-            method: "camera.show",
-            args: [viewsAndTexts.finale.view],
           },
           {
             method: "animate.flag",
