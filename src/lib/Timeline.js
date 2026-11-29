@@ -202,13 +202,8 @@ class Timeline {
         actions: [
           {
             method: "camera.zoom",
-            args: [viewsAndTexts.woods.view, viewsAndTexts.mountain.view],
+            args: [viewsAndTexts.woods.view, viewsAndTexts.general.view],
           },
-        ],
-      },
-      {
-        time: this.calculateRange(100),
-        actions: [
           {
             method: "animate.flag",
             args: [],
