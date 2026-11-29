@@ -253,10 +253,14 @@ nav ul li a:hover {
 #trees,
 #mountains,
 #flag,
+#stand,
 #house,
+#garage,
 #car,
-#garage-door {
+#garage-door,
+#walking {
   filter: brightness(0.1);
+  -webkit-filter: brightness(0.1);
 }
 
 @media screen and (max-width: 768px) {

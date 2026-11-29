@@ -17,11 +17,13 @@ export function day(skyId, cloudsId, sunId, step, maxStep) {
   document.querySelector(skyId).style = `fill:rgb(${red}, ${green}, ${blue})`;
 }
 export function night(elements, step, maxStep) {
-  // The darkness fades
+  // The darkness fades (webkit prefix for mobile Safari)
+  const brightness = `brightness(${step / maxStep})`;
   elements.forEach((element) => {
-    document.querySelector(element).style.filter = `brightness(${
-      step / maxStep
-    })`;
+    const el = document.querySelector(element);
+    if (!el) return;
+    el.style.filter = brightness;
+    el.style.webkitFilter = brightness;
   });
 }
 export function sunset(skyId, cloudsId, sunId, step, maxStep) {

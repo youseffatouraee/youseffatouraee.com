@@ -32,7 +32,17 @@ export default class Animate {
   }
   dayAndNight(step, maxStep) {
     night(
-      ["#trees", "#mountains", "#flag", "#house", "#garage-door", "#car"],
+      [
+        "#trees",
+        "#mountains",
+        "#flag",
+        "#stand",
+        "#house",
+        "#garage",
+        "#garage-door",
+        "#car",
+        "#walking",
+      ],
       step,
       maxStep
     );
@@ -40,7 +50,17 @@ export default class Animate {
   }
   sunsetAndDusk(step, maxStep) {
     dusk(
-      ["#trees", "#mountains", "#flag", "#house", "#garage-door", "#car"],
+      [
+        "#trees",
+        "#mountains",
+        "#flag",
+        "#stand",
+        "#house",
+        "#garage",
+        "#garage-door",
+        "#car",
+        "#walking",
+      ],
       step,
       maxStep
     );
