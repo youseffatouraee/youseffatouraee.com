@@ -4,7 +4,8 @@ function CarAnimations(carId, rearWheelId, frontWheelId, step, maxStep) {
   document.querySelector(rearWheelId).style.transform = `rotate(${angle}deg)`;
   document.querySelector(frontWheelId).style.transform = `rotate(${angle}deg)`;
   // Move the car
-  const distance = (step / maxStep) * 2520;
+  // Extra travel keeps the parked position after the farther-left start.
+  const distance = (step / maxStep) * 2772;
 
   document.querySelector(carId).style.transform = `translateX(${distance}px)`;
 }

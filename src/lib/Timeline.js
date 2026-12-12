@@ -93,7 +93,7 @@ class Timeline {
           },
           {
             method: "animate.doubleCheck",
-            args: [{ day: true }],
+            args: [{ day: true, drive: true }],
           },
         ],
       },
