@@ -1,5 +1,14 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /$
+Allow: /projects.html$
+Allow: /app.css$
+Allow: /favicon.svg$
+Allow: /manifest.json$
+Allow: /og-image.png$
+Allow: /service-worker.js$
+Allow: /assets/
+Allow: /images/
+Disallow: /
 
 Sitemap: https://youseffatouraee.com/sitemap.xml
